@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Her 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:#000;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* ========================= */
+/* MUSIC BUTTON */
+/* ========================= */
+
+.music-btn{
+position:fixed;
+top:20px;
+right:20px;
+z-index:9999;
+
+width:55px;
+height:55px;
+
+border:none;
+border-radius:50%;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+
+color:white;
+font-size:22px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 20px rgba(255,255,255,0.15);
+
+transition:0.3s;
+}
+
+.music-btn:hover{
+transform:scale(1.1);
+}
+
+/* ========================= */
+/* PARTICLES */
+/* ========================= */
+
+.particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+overflow:hidden;
+}
+
+.particles span{
+position:absolute;
+font-size:22px;
+opacity:0.7;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-20vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* ========================= */
+/* PAGE SYSTEM */
+/* ========================= */
+
+.page{
+width:100%;
+height:100vh;
+
+position:absolute;
+top:0;
+left:0;
+
+display:none;
+
+overflow-y:auto;
+overflow-x:hidden;
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+padding:40px 20px;
+
+text-align:center;
+
+animation:fadePage 1s ease;
+}
+
+.page.active{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.55);
+backdrop-filter:blur(4px);
+}
+
+.content{
+position:relative;
+z-index:2;
+
+width:100%;
+max-width:900px;
+
+margin:auto;
+
+padding-bottom:120px;
+}
+
+/* ========================= */
+/* BACKGROUNDS */
+/* ========================= */
+
+.page1{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/FzrJDMBV/download-(4).jpg');
+}
+
+.page2{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/6pfq1jdt/download-(5).jpg');
+}
+
+.page3{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/VLjkdGZP/When-comfort-becomes-love.jpg');
+}
+
+.page4{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/Qd8hVXWp/Couple.jpg');
+}
+
+.page5{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/RFccPQC8/Uski-Baahon-Mein-Sukoon-Milta-Hai.jpg');
+}
+
+.page6{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/W1YzvDfM/Romantik-Anime-Cift-Duvar-Kagidi-Romantic-Anime-Couple-Wallpaper.jpg');
+}
+
+.page7{
+background:
+linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),
+url('https://i.postimg.cc/TYj4ygrH/download-(1).jpg');
+}
+
+/* ========================= */
+/* TEXT */
+/* ========================= */
+
+.hero-title{
+font-size:4rem;
+margin-bottom:25px;
+color:#ffd1e3;
+
+text-shadow:
+0 0 20px rgba(255,180,210,0.6),
+0 0 40px rgba(255,180,210,0.3);
+
+animation:glow 2s infinite alternate;
+}
+
+.hero-text{
+font-size:1.2rem;
+line-height:2;
+}
+
+.highlight{
+color:#ff9dc6;
+font-size:1.35rem;
+font-weight:600;
+
+text-shadow:
+0 0 10px rgba(255,157,198,0.7),
+0 0 20px rgba(255,157,198,0.5);
+}
+
+h1{
+font-size:3rem;
+margin-bottom:25px;
+
+text-shadow:
+0 0 10px rgba(255,255,255,0.25);
+}
+
+p{
+font-size:1.1rem;
+line-height:1.9;
+}
+
+.small{
+margin-top:25px;
+opacity:0.92;
+}
+
+.final-quote{
+font-size:1.2rem;
+line-height:2;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards{
+display:grid;
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+border:1px solid rgba(255,255,255,0.15);
+
+backdrop-filter:blur(18px);
+
+padding:22px;
+border-radius:22px;
+
+animation:fadeUp 1s ease;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,0.35),
+0 0 20px rgba(255,255,255,0.05);
+}
+
+/* ========================= */
+/* HEART BUTTON */
+/* ========================= */
+
+.heart-container{
+position:relative;
+width:220px;
+height:220px;
+margin:60px auto 20px;
+cursor:pointer;
+}
+
+.heart-btn{
+width:120px;
+height:120px;
+
+background:#ff5b9a;
+
+position:absolute;
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%) rotate(-45deg);
+
+animation:heartbeat 1.5s infinite;
+
+box-shadow:
+0 0 30px rgba(255,91,154,0.7),
+0 0 60px rgba(255,91,154,0.4);
+}
+
+.heart-btn::before,
+.heart-btn::after{
+content:'';
+
+width:120px;
+height:120px;
+
+background:#ff5b9a;
+border-radius:50%;
+
+position:absolute;
+}
+
+.heart-btn::before{
+top:-60px;
+left:0;
+}
+
+.heart-btn::after{
+left:60px;
+top:0;
+}
+
+.heart-message{
+position:absolute;
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:180px;
+
+text-align:center;
+line-height:1.6;
+font-weight:600;
+
+z-index:2;
+}
+
+/* ========================= */
+/* NEXT BUTTON */
+/* ========================= */
+
+.nextBtn{
+position:fixed;
+
+bottom:20px;
+right:20px;
+
+padding:15px 30px;
+
+border:none;
+border-radius:50px;
+
+background:#ff4d8d;
+color:white;
+
+font-size:1rem;
+font-weight:600;
+
+cursor:pointer;
+
+z-index:999;
+
+transition:0.3s;
+
+box-shadow:
+0 0 20px rgba(255,77,141,0.5),
+0 0 40px rgba(255,77,141,0.3);
+}
+
+.nextBtn:hover{
+transform:scale(1.08);
+background:#ff75ab;
+}
+
+/* ========================= */
+/* ANIMATIONS */
+/* ========================= */
+
+@keyframes glow{
+
+from{
+text-shadow:
+0 0 10px rgba(255,180,210,0.5),
+0 0 20px rgba(255,180,210,0.3);
+}
+
+to{
+text-shadow:
+0 0 20px rgba(255,180,210,0.8),
+0 0 40px rgba(255,180,210,0.6);
+}
+
+}
+
+@keyframes heartbeat{
+
+0%{
+transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+}
+
+25%{
+transform:translate(-50%,-50%) rotate(-45deg) scale(1.05);
+}
+
+50%{
+transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+}
+
+75%{
+transform:translate(-50%,-50%) rotate(-45deg) scale(1.08);
+}
+
+100%{
+transform:translate(-50%,-50%) rotate(-45deg) scale(1);
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes fadePage{
+
+from{
+opacity:0;
+filter:blur(10px);
+}
+
+to{
+opacity:1;
+filter:blur(0);
+}
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:768px){
+
+.hero-title{
+font-size:2.5rem;
+}
+
+.hero-text{
+font-size:1rem;
+line-height:1.8;
+}
+
+h1{
+font-size:2rem;
+}
+
+p{
+font-size:1rem;
+}
+
+.card{
+padding:18px;
+}
+
+.heart-container{
+transform:scale(0.85);
+}
+
+.nextBtn{
+padding:12px 22px;
+font-size:0.9rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- BACKGROUND MUSIC -->
+<!-- ========================= -->
+
+<audio id="bgMusic" loop>
+<source src="Raabta (Lo-fi Mix) - Arijit Singh  Lo-fi 2307 & Harshal Music  Bollywood Lofi  Upreverb  Pritam.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵
+</button>
+
+<!-- PARTICLES -->
+
+<div class="particles">
+<span style="left:10%; animation-delay:0s;">🌸</span>
+<span style="left:20%; animation-delay:2s;">💗</span>
+<span style="left:35%; animation-delay:4s;">🌸</span>
+<span style="left:50%; animation-delay:1s;">💗</span>
+<span style="left:65%; animation-delay:3s;">🌸</span>
+<span style="left:80%; animation-delay:5s;">💗</span>
+<span style="left:90%; animation-delay:2s;">🌸</span>
+</div>
+
+<!-- PAGE 1 -->
+
+<section class="page page1 active">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1 class="hero-title">Hey You 💗</h1>
+
+<p class="hero-text">
+
+I know these few days can feel heavy for you...<br><br>
+
+Your body hurts,<br>
+your mood changes,<br>
+and sometimes even the smallest things start feeling overwhelming.<br><br>
+
+So before anything else,<br>
+I just want you to know one thing...<br><br>
+
+<span class="highlight">
+you don’t have to go through this alone.
+</span><br><br>
+
+Maybe I can’t physically sit beside you right now,<br>
+hold your hand,<br>
+or make your pain disappear instantly...<br><br>
+
+but emotionally?<br>
+I’m right here with you through all of it. ❤️
+
+</p>
+
+<div class="heart-container" onclick="nextPage()">
+
+<div class="heart-btn"></div>
+
+<div class="heart-message">
+Let me take care<br>
+of your smile<br>
+for these few days 💗
+</div>
+
+</div>
+
+<p class="small">
+Because your smile matters to me more than you know.
+</p>
+
+</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page page2">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Reasons To Smile 🌸</h1>
+
+<div class="cards">
+
+<div class="card">
+You survived every difficult month before this one too.<br><br>
+So yes... you're secretly much stronger than you think.
+</div>
+
+<div class="card">
+Even your angry mood looks cute... although slightly dangerous 😭💗
+</div>
+
+<div class="card">
+Somewhere on this planet,<br>
+there’s a person whose entire mood gets better just by seeing your notification.
+</div>
+
+<div class="card">
+Honestly... seeing you in pain hurts me more than you realize.<br><br>
+
+I know I can’t magically remove your cramps or discomfort,<br>
+but if I could take even half of your pain away and carry it myself — I genuinely would.
+</div>
+
+<div class="card">
+Your body may be tired right now,<br>
+but please don’t let these difficult days make you forget how precious and loved you are.
+</div>
+
+<div class="card">
+You deserve soft days,<br>
+warm blankets,<br>
+good music,<br>
+forehead kisses,<br>
+and unlimited chocolates 🍫
+</div>
+
+<div class="card">
+And maybe I don’t always say it perfectly...<br><br>
+
+but caring about you has become one of the most natural things my heart does.
+</div>
+
+<div class="card">
+And remember...<br>
+your smile is honestly too pretty to disappear for long 💗
+</div>
+
+</div>
+
+<p class="small">
+
+I know I’m not physically there beside you right now…<br><br>
+
+but emotionally?<br>
+through every mood swing,<br>
+every painful cramp,<br>
+every random emotional moment,<br>
+and every quiet overthinking night —<br><br>
+
+I’m still right here with you. ❤️
+
+</p>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Next 💗</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page page3">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Now Let Me Take Care Of You 🌷</h1>
+
+<p class="small" style="margin-bottom:30px; line-height:2;">
+
+Okay madam… 💗<br>
+doctor mode activated now.<br><br>
+
+Since I can’t physically sit beside you right now,<br>
+the least I can do is make sure you take care of yourself properly for me.
+
+</p>
+
+<div class="cards">
+
+<div class="card">
+💧 <b>Drink More Water</b><br><br>
+Staying hydrated helps reduce bloating, headaches, and tiredness.
+</div>
+
+<div class="card">
+🌸 <b>Use A Heating Pad</b><br><br>
+Warmth can relax muscles and calm cramps.
+</div>
+
+<div class="card">
+🍫 <b>Chocolate Therapy</b><br><br>
+Scientifically AND emotionally necessary 😭💗
+</div>
+
+<div class="card">
+🛌 <b>Rest Properly</b><br><br>
+Your body deserves kindness too.
+</div>
+
+<div class="card">
+☕ <b>Warm Drinks Help</b><br><br>
+Tea, coffee, or hot chocolate = comfort mode.
+</div>
+
+<div class="card">
+🎧 <b>Relax Your Mind</b><br><br>
+Listen to calming music and rest without guilt.
+</div>
+
+</div>
+
+<p class="small">
+
+Your pain is real.<br>
+Your emotions are real.<br>
+And you deserve comfort and love too. ❤️
+
+</p>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Next 💗</button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page page4">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>A Warm Hug 🤍</h1>
+
+<p class="final-quote">
+
+I know what you probably need most right now is a long comforting hug.<br><br>
+
+And honestly… if I could,<br>
+I would sit beside you quietly,<br>
+pull you close,<br>
+play with your hair,<br>
+and let you rest without worrying about anything.<br><br>
+
+But since I can’t be there physically right now…<br><br>
+
+hug your pillow tightly tonight,<br>
+close your eyes for a second,<br>
+and imagine you’re safe in my arms —<br>
+where all your pain and overthinking are allowed to rest too.
+
+</p>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Next 💗</button>
+
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page page5">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Why You're Special ✨</h1>
+
+<div class="cards">
+
+<div class="card">
+You make people feel comfortable without even trying.
+</div>
+
+<div class="card">
+Your presence feels like peace.
+</div>
+
+<div class="card">
+You care deeply even when nobody notices.
+</div>
+
+<div class="card">
+Your smile fixes more things than you realize.
+</div>
+
+<div class="card">
+And somehow...<br>
+you became important to me without asking for it.
+</div>
+
+</div>
+
+<p class="small">
+You're genuinely one of the softest parts of my life 💗
+</p>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Next 💗</button>
+
+</section>
+
+<!-- PAGE 6 -->
+
+<section class="page page6">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>You Are Not Alone ❤️</h1>
+
+<p class="final-quote">
+
+Maybe I’m “just your friend” in words…<br>
+but my heart never treats you like someone ordinary.<br><br>
+
+Your smile matters to me.<br>
+Your pain matters to me.<br>
+And your hard days matter to me too.<br><br>
+
+So whenever life feels heavy,<br>
+please remember this:<br><br>
+
+You never have to go through it feeling alone,<br>
+because somewhere,<br>
+there’s always someone quietly caring for you —<br>
+and today,<br>
+that someone is me.
+
+</p>
+
+</div>
+
+<button class="nextBtn" onclick="nextPage()">Final 💗</button>
+
+</section>
+
+<!-- PAGE 7 -->
+
+<section class="page page7">
+
+<div class="overlay"></div>
+
+<div class="content">
+
+<h1>Always Here For You 🌸</h1>
+
+<p class="final-quote">
+
+Even if the world becomes tiring,<br>
+even if these days become difficult,<br>
+please remember one thing forever…<br><br>
+
+You are deeply cared for.<br>
+You are emotionally safe here.<br>
+And your happiness will always matter to me.<br><br>
+
+So rest a little.<br>
+Smile a little.<br>
+And let me protect your smile whenever life becomes heavy. ❤️
+
+</p>
+
+<p class="small">
+Made with care, only for you 🌷
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+
+const music = document.getElementById("bgMusic");
+
+let musicStarted = false;
+
+/* ========================= */
+/* PAGE SWITCH */
+/* ========================= */
+
+function nextPage(){
+
+pages[currentPage].classList.remove("active");
+
+currentPage++;
+
+if(currentPage < pages.length){
+
+pages[currentPage].classList.add("active");
+
+pages[currentPage].scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+/* MUSIC STARTS AFTER INTERACTION */
+
+if(!musicStarted){
+
+music.play();
+
+musicStarted = true;
+
+}
+
+}
+
+/* ========================= */
+/* MUSIC BUTTON */
+/* ========================= */
+
+function toggleMusic(){
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
